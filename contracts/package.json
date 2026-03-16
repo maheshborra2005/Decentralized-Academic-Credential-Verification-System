@@ -1,0 +1,23 @@
+{
+  "name": "credential-verification-contracts",
+  "version": "1.0.0",
+  "description": "Smart contracts for academic credential verification system",
+  "main": "hardhat.config.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:local": "hardhat run deploy.js --network hardhat",
+    "deploy:sepolia": "hardhat run deploy.js --network sepolia",
+    "deploy:ganache": "hardhat run deploy.js --network ganache",
+    "node": "hardhat node",
+    "clean": "hardhat clean"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "hardhat": "^2.17.0",
+    "dotenv": "^16.3.1"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^4.9.0"
+  }
+}

@@ -1,0 +1,133 @@
+spring:
+  application:
+    name: credential-verification
+  
+  # Jackson Configuration for proper date serialization
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+  
+  # Database Configuration - MySQL for production
+  datasource:
+    url: jdbc:mysql://localhost:3306/blockchain_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # Connection Pool Configuration (HikariCP)
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      connection-timeout: 20000
+      leak-detection-threshold: 60000
+  
+  # JPA Configuration - MySQL setup
+  jpa:
+    hibernate:
+      ddl-auto: update  # Changed from create-drop to preserve data
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        # Performance optimizations
+        jdbc:
+          batch_size: 25
+          order_inserts: true
+          order_updates: true
+        cache:
+          use_second_level_cache: false
+          use_query_cache: false
+    database-platform: org.hibernate.dialect.MySQLDialect
+  
+  # Cache Configuration
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=300s
+  
+  # Flyway Configuration - TEMPORARILY DISABLED due to validation issues
+  flyway:
+    enabled: false
+  
+  # Security Configuration
+  security:
+    user:
+      name: admin
+      password: admin
+      roles: ADMIN
+
+# Server Configuration
+server:
+  port: 8081
+  # HTTPS/TLS Configuration (uncomment for production)
+  # ssl:
+  #   enabled: true
+  #   key-store: ${SSL_KEYSTORE_PATH:classpath:keystore.p12}
+  #   key-store-password: ${SSL_KEYSTORE_PASSWORD:changeit}
+  #   key-store-type: PKCS12
+  #   key-alias: ${SSL_KEY_ALIAS:tomcat}
+  #   protocol: TLS
+  #   enabled-protocols: TLSv1.2,TLSv1.3
+  # Force HTTPS redirect (uncomment for production)
+  # require-ssl: true
+
+# CORS Configuration
+cors:
+  allowed-origins: 
+    - http://localhost:3000
+    - http://localhost:3001
+  allowed-methods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+    - OPTIONS
+  allowed-headers:
+    - "*"
+  allow-credentials: true
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:myVeryLongSecretKeyThatIsAtLeast256BitsLongForJWTHMACSHA256Algorithm1234567890}
+  expiration: 86400000 # 24 hours in milliseconds
+
+# Blockchain Configuration - Ganache
+blockchain:
+  rpc:
+    url: ${BLOCKCHAIN_RPC_URL:http://127.0.0.1:7545}
+  contract:
+    address: ${BLOCKCHAIN_CONTRACT_ADDRESS:0x103a330984CCcc4B4b2f407101910945e192D6bd}
+  private:
+    key: ${BLOCKCHAIN_PRIVATE_KEY:0x82401a76c902c7eebc8ee588b14791b3225aeff6d98bd476efeb405703344368}
+  # University-specific private keys mapping
+  university:
+    keys:
+      # Master Admin - Account 0: 0x3EDc1b5175d10dFE978a98F9becC4701a2Ef76a7
+      "0x3EDc1b5175d10dFE978a98F9becC4701a2Ef76a7": "0x82401a76c902c7eebc8ee588b14791b3225aeff6d98bd476efeb405703344368"
+  gas:
+    limit: ${BLOCKCHAIN_GAS_LIMIT:6000000}
+    price: ${BLOCKCHAIN_GAS_PRICE:20000000000}
+  network:
+    id: ${BLOCKCHAIN_NETWORK_ID:1337}
+
+# Encryption Configuration
+encryption:
+  key: ${ENCRYPTION_KEY:} # Base64-encoded AES-256 key
+
+# Backup Configuration
+backup:
+  directory: ${BACKUP_DIRECTORY:./backups}
+  encrypt: ${BACKUP_ENCRYPT:true}
+
+# Logging Configuration
+logging:
+  level:
+    com.academic.credentialverification: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.transaction: DEBUG
+    org.springframework.orm.jpa: DEBUG

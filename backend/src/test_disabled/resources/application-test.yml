@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: credential-verification-test
+  
+  # Test Database Configuration - Use H2 in-memory database
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  
+  # JPA Configuration for tests
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+  
+  # Disable Flyway for tests (use JPA schema generation instead)
+  flyway:
+    enabled: false
+  
+  # Disable security for easier testing
+  security:
+    user:
+      name: testadmin
+      password: testadmin
+      roles: ADMIN
+
+# Server Configuration
+server:
+  port: 0 # Random port for tests
+
+# CORS Configuration for tests
+cors:
+  allowed-origins: 
+    - http://localhost:3000
+  allowed-methods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+    - OPTIONS
+  allowed-headers:
+    - "*"
+  allow-credentials: true
+
+# JWT Configuration for tests
+jwt:
+  secret: testSecretKeyForTestingPurposesOnly
+  expiration: 86400000 # 24 hours in milliseconds
+
+# Logging Configuration for tests
+logging:
+  level:
+    com.academic.credentialverification: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: WARN
+    org.quicktheories: INFO
+
+# Blockchain Configuration for tests (mock values)
+blockchain:
+  private:
+    key: 0x0000000000000000000000000000000000000000000000000000000000000001
+  rpc:
+    url: http://localhost:8545
+  contract:
+    address: 0x0000000000000000000000000000000000000000
